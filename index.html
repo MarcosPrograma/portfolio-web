@@ -1,231 +1,407 @@
 <!DOCTYPE html>
-<html lang="es" dir="ltr">
+<html lang="es" data-theme="dark">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marcos Juárez Agüero</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="shortcut icon" href="src/favicon-portfolio.ico">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marcos Juárez Agüero — Diseñador Multimedial</title>
+    <meta name="description" content="Portfolio de Marcos Juárez Agüero. Diseñador Multimedial" />
+    <meta name="author" content="Marcos Juárez Agüero" />
+    <meta name="theme-color" content="#0B0B0B" />
+
+    <!-- Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.marcosjuarezaguero.com.ar/" />
+    <meta property="og:title" content="Marcos Juárez Agüero — UX/UI Designer" />
+    <meta property="og:description" content="Interfaces intuitivas, accesibles y centradas en el usuario" />
+    <meta property="og:image" content="https://www.marcosjuarezaguero.com.ar/src/marcos_pic.webp" />
+
+    <link rel="icon" href="./src/favicon-portfolio.ico" type="image/x-icon" />
+
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/main.css" />
 </head>
 
 <body>
+    <!-- Navegación -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a href="#hero" class="brand" aria-label="Inicio - Marcos Juárez Agüero">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>Marcos Juárez Agüero<span class="brand-accent">.</span></span>
+            </a>
 
-    <header>
-        <nav class="container">
-            <a class="logo">Marcos Juárez Agüero</a>
-            <ul class="nav-menu">
-                <li><a href="src/cv_juarez_aguero.pdf" target="_blank" rel="noopener noreferrer">Currículum Vitae</a>
-                </li>
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#acerca-de">Acerca de</a></li>
-            </ul>
-            <a href="#cta" class="btn-outline">Contacto</a>
-            <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
-        </nav>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+                    aria-label="Abrir menú"><span></span><span></span></button>
+
+                <ul id="nav-menu" class="nav-list">
+                    <li><a href="#about" class="nav-link">Sobre mí</a></li>
+                    <li><a href="#services" class="nav-link">Servicios</a></li>
+                    <li><a href="#projects" class="nav-link">Proyectos</a></li>
+                    <li><a href="#immersive" class="nav-link">Experiencias Interactivas</a></li>
+                    <li><a href="#contact" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Cambiar entre modo claro y oscuro"
+                    title="Cambiar tema">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                        </path>
+                    </svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <main>
+    <main id="main-content">
+        <!-- Hero -->
+        <section id="hero" class="hero-section">
+            <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <div class="hero-badge">
+                        <span class="pulse-indicator" aria-hidden="true"></span>
+                        <span>Disponible para nuevos proyectos</span>
+                    </div>
 
-        <section id="hero">
-            <img src="src/marcos_pic.webp" alt="Foto de Marcos Juárez Agüero" class="profile-pic">
-            <h1>¡Hola, soy Marcos!</h1>
-            <p>
-                Un Diseñador Multimedial especializado en idear interfaces intuitivas y centradas en el usuario, creando
-                soluciones efectivas y experiencias interactivas que fusionan arte, diseño y tecnología.
-            </p>
-            <a href="#proyectos" class="btn">Ver trabajo</a>
-        </section>
+                    <h1 class="hero-title">
+                        ¡Hola, soy Marcos!
+                        <span class="hero-role">Diseñador Multimedial · UX/UI Designer · Frontend Developer</span>
+                    </h1>
 
-        <section id="acerca-de">
-            <div class="container-sm">
-                <h2>Sobre mí</h2>
-                <p>
-                    Soy Licenciado y Profesor en Diseño Multimedial por la Facultad de Artes de la Universidad Nacional
-                    de La Plata. Actualmente, estudio la carrera Analista Programador Universitario en la Facultad de
-                    Informática (UNLP). Me motiva el aprendizaje constante y el crecimiento profesional, siempre
-                    manteniendo valores, ética de trabajo y una actitud proactiva. Disfruto del trabajo en equipo e
-                    interdisciplinario, donde la colaboración impulsa la creatividad y la innovación
-                </p>
-                <p>
-                    A lo largo de mi formación, participé en diversos proyectos de investigación y creación colectiva.
-                    Fui expositor en la 6.ª edición de las Jornadas Estudiantiles de Investigación en Disciplinas
-                    Artísticas y Proyectuales (JEIDAP) y en Amalgama: Encuentro de Átomos y Bits (2023). Además,
-                    desarrollé experiencias interactivas, visuales y sonoras, involucrándome en todas las etapas del
-                    proceso creativo, desde la ideación hasta la implementación.
-                </p>
-                <p>
-                    En el plano profesional, trabajé en piezas gráficas para emprendimientos, marcas personales y
-                    negocios locales, creando identidades visuales alineadas con la esencia de cada proyecto y
-                    priorizando siempre la satisfacción del cliente. Actualmente, me especializo en UX/UI, desarrollo
-                    Front-End y diseño gráfico y web, combinando creatividad y tecnología para construir experiencias
-                    digitales atractivas, accesibles y funcionales.
-                </p>
-                <p>
-                    Desde abril de 2025 me desempeño como Diseñador Multimedial en el Área de Museo, Exposiciones y
-                    Conservación del Patrimonio de la Facultad de Artes (UNLP), donde diseño, desarrollo e implemento
-                    herramientas digitales y experiencias interactivas de mediación cultural, utilizando diversas
-                    tecnologías. También participo en proyectos interdisciplinarios vinculados a la difusión y
-                    conservación del
-                    patrimonio cultural, así como en instancias de investigación sobre las colecciones del acervo.
-                </p>
+                    <p class="hero-lead">
+                        Un Diseñador Multimedial especializado en idear interfaces intuitivas, accesibles y centradas en
+                        el usuario, creando soluciones efectivas y experiencias interactivas que fusionan arte, diseño y
+                        tecnología.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">
+                            Explorar proyectos
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" aria-hidden="true">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">Contactar</a>
+                        <a href="./src/cv_juarez_aguero.pdf" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-ghost">
+                            Descargar CV
+                        </a>
+                    </div>
+                </div>
+
+                <aside class="hero-visual reveal" aria-label="Tarjeta interactiva de perfil">
+                    <div class="interactive-card" id="tilt-card">
+                        <div class="card-glow"></div>
+                        <div class="card-header-meta">
+                            <span class="mono-tag">UX / UI / CREATIVE DEV</span>
+                            <span class="mono-tag">LA PLATA, AR</span>
+                        </div>
+                        <div class="card-metrics">
+                            <div class="metric">
+                                <span class="metric-value">WCAG</span>
+                                <span class="metric-label">Diseño Accesible</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">WebAR</span>
+                                <span class="metric-label">Mediación Cultural</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">UI Sys</span>
+                                <span class="metric-label">Design Systems</span>
+                            </div>
+                        </div>
+                        <div class="card-footer-node">
+                            <code>const vision = arte + diseño + tecnología;</code>
+                        </div>
+                    </div>
+                </aside>
             </div>
         </section>
 
-        <section id="servicios">
+        <!-- Acerca de mí -->
+        <section id="about" class="section">
+            <div class="container about-grid">
+                <div class="about-media reveal">
+                    <div class="portrait-frame">
+                        <img img src="./src/marcos_pic.webp" alt="Retrato de Marcos Juárez Agüero" width="480"
+                            height="560" loading="lazy" decoding="async">
+                    </div>
+                    <div class="experience-pill">
+                        <span>Buenos Aires</span>
+                        <span class="pill-highlight">· Argentina</span>
+                    </div>
+                </div>
+
+                <div class="about-narrative reveal">
+                    <span class="section-eyebrow">01 / Sobre mí</span>
+                    <p>
+                        Soy Marcos Juárez Agüero, <strong>Licenciado y Profesor en Diseño Multimedial</strong> egresado
+                        de la
+                        Facultad de Artes de la Universidad Nacional de La Plata. Actualmente soy parte del equipo del
+                        Área de Museo, Exhibiciones y Conservación del Patrimonio (FDA-UNLP), donde investigo y
+                        exploro cómo el diseño y la tecnología pueden acercar el patrimonio a las personas.
+                    </p>
+                    <p>
+                        Me gusta involucrarme en todo el proceso creativo: comprender a quién está dirigida una
+                        experiencia, organizar la información, anticipar recorridos y encontrar soluciones que hagan más
+                        sencilla y significativa la interacción. Además de traducirlo en un producto funcional,
+                        atractivo y accesible.
+                    </p>
+                    <p>
+                        Me interesa seguir aprendiendo, investigar nuevas herramientas y participar en proyectos donde
+                        distintas disciplinas puedan encontrarse. Disfruto especialmente del trabajo colaborativo, del
+                        intercambio de perspectivas y de esos procesos en los que una pregunta inicial termina abriendo
+                        caminos que no estaban previstos.
+                    </p>
+                    <p>
+                        Cuando no estoy diseñando o programando, probablemente esté tomando unos mates, viendo un
+                        partido de Boca Juniors, escuchando Rock Nacional, leyendo o jugando videojuegos. Disfruto de
+                        las buenas charlas y compartir tiempo con mi pareja y amigos.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios -->
+        <section id="services" class="section section-alt">
             <div class="container">
-                <h2>Servicios</h2>
-                <div class="service-cards">
-                    <div class="card">
-                        <div class="card-icon">
-                            <img src="src/card-icon-1.svg" alt="Icono de Diseño UX/UI">
+                <header class="section-header reveal">
+                    <span class="section-eyebrow">02 / Servicios</span>
+                    <h2 class="section-title">Áreas de trabajo</h2>
+                    <p class="section-subtitle">Mi formación en Diseño Multimedial me permite abordar proyectos desde
+                        diferentes perspectivas. Según el contexto, puedo trabajar sobre la experiencia de usuario, la
+                        comunicación visual, el desarrollo o la integración de distintas tecnologías.</p>
+                </header>
+
+                <div class="services-grid">
+                    <article class="service-card reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <rect x="3" y="3" width="18" height="18" rx="3" />
+                                <path d="M3 9h18M9 21V9" />
+                            </svg>
                         </div>
                         <h3>Diseño UX/UI</h3>
-                        <p>Creación de experiencias centradas en el usuario, combinando diseño visual y funcionalidad
-                            para desarrollar interfaces intuitivas. Colaboración con equipos multidisciplinarios en
-                            todas las etapas, asegurando soluciones que mejoren la usabilidad y satisfacción del
-                            usuario.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">
-                            <img src="src/card-icon-2.svg" alt="Icono de Diseño Web">
+                        <p>Organizar información y diseñar interacciones para que las personas puedan comprender y
+                            utilizar productos digitales con claridad. Desde la investigación inicial hasta la
+                            definición de flujos, interfaces y prototipos.</p>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <path d="M2 8h20" />
+                            </svg>
                         </div>
                         <h3>Diseño Web</h3>
-                        <p>Habilidades para construir identidades coherentes, atractivas y dinámicas. Desarrollo de
-                            soluciones interactivas que mejoren la comunicación entre usuario-sistema. Dominio de
-                            tecnologías y metodologías para crear sitios o aplicaciones web.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">
-                            <img src="src/card-icon-3.svg" alt="Icono de Diseño gráfico">
+                        <p>Construir sitios y aplicaciones que articulen comunicación, identidad y funcionalidad.
+                            Trabajo en la concepción visual, considerando estructura, accesibilidad, rendimiento y
+                            adaptación a distintos dispositivos.</p>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                            </svg>
                         </div>
                         <h3>Diseño Gráfico</h3>
-                        <p>Crear soluciones, visuales atractivas y efectivas. Combinar comunicación visual y branding
-                            para desarrollar piezas gráficas desde la ideación hasta su implementación. Transmitir
-                            mensajes claros, fortaleciendo la identidad visual de la marca.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">
-                            <img src="src/card-icon-4.svg" alt="Icono de Desarollo Web">
+                        <p>Desarrollar lenguajes visuales que permitan comunicar ideas y propuestas de manera coherente.
+                            Desde sistemas de identidad hasta piezas gráficas digitales e impresas.</p>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                                <line x1="12" y1="22.08" x2="12" y2="12" />
+                            </svg>
+                        </div>
+                        <h3>Experiencias Interactivas</h3>
+                        <p>Explorar nuevas formas de interacción mediante diversas tecnologías y dispositivos físicos.
+                            Desarrollo de experiencias que combinan entornos tridimensionales, realidad aumentada o
+                            sensores y microcontroladores</p>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <polyline points="16 18 22 12 16 6" />
+                                <polyline points="8 6 2 12 8 18" />
+                            </svg>
                         </div>
                         <h3>Desarrollo Web</h3>
                         <p>Capacidad para construir experiencias digitales, adaptables y atractivas. Desarrollo de
                             soluciones web interactivas y dinámicas. Dominio de tecnologías y lenguaje de programación
-                            para crear sitios y aplicaciones web funcionales, accesibles y responsivas. </p>
-                    </div>
+                            para crear sitios y aplicaciones web funcionales, accesibles y responsivas.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section id="proyectos">
+        <!-- Proyectos -->
+        <section id="projects" class="section">
             <div class="container">
-                <h2>Proyectos</h2>
-                <div class="project-filter">
-                    <ul class="project-filter-menu">
-                        <li><button data-filter="todos" class="active">Todos</button></li>
-                        <li><button data-filter="uxui">UX/UI</button></li>
-                        <li><button data-filter="grafico">Gráfico</button></li>
-                        <li><button data-filter="web">Web</button></li>
-                        <li><button data-filter="dev">Desarrollo</button></li>
-                    </ul>
+                <header class="section-header reveal">
+                    <span class="section-eyebrow">03 / Proyectos</span>
+                    <h2 class="section-title">Ideas, trabajos y soluciones</h2>
+                    <p class="section-subtitle">Cada proyecto parte de una pregunta, una necesidad o una oportunidad.
+                        Algunos surgen de desafíos de comunicación, otros de la necesidad de organizar información o
+                        explorar nuevas tecnologías. En cada caso, el proceso implica comprender el contexto, tomar
+                        decisiones y encontrar la manera más adecuada de materializar una solución.</p>
+                </header>
+
+                <div class="filter-bar reveal" role="tablist" aria-label="Filtrar proyectos por categoría">
+                    <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all">Todos</button>
+                    <button class="filter-btn" role="tab" aria-selected="false" data-filter="UX/UI">UX/UI</button>
+                    <button class="filter-btn" role="tab" aria-selected="false" data-filter="Web">Web</button>
+                    <button class="filter-btn" role="tab" aria-selected="false" data-filter="Gráfico">Gráfico</button>
+                    <button class="filter-btn" role="tab" aria-selected="false"
+                        data-filter="Desarrollo">Desarrollo</button>
                 </div>
-                <div class="project-cards">
-                    <div class="project-card" data-category="uxui web dev">
-                        <img src="src/project-card-1.svg" alt="Vista previa del proyecto Crónicas de Pasteur">
-                        <div class="project-card-text">
-                            <h3>Crónicas de Pasteur</h3>
-                            <p>Sitio web interactivo que realiza una musealización virtual de la historia de Pasteur
-                                mediante la exhibición de datos históricos con imágenes, sonido, video y texto.</p>
-                            <a href="https://www.behance.net/gallery/215527405/Cronicas-de-Pasteur-UXUI-Case-Study" class="project-link"
-                                aria-label="Ver proyecto Crónicas de Pasteur" target="_blank"><img
-                                    src="src/project-link.svg" alt="Ver proyecto"></a>
-                        </div>
+
+                <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Experiencias interactivas -->
+        <section id="immersive" class="immersive-section">
+            <div class="immersive-bg-grid" aria-hidden="true"></div>
+            <div class="container">
+                <header class="immersive-header reveal">
+                    <span class="immersive-badge">04 / Experiencias Interactivas</span>
+                    <h2 class="immersive-title">Explorar otros modos de interactuar</h2>
+                    <p class="immersive-lead">
+                        Este espacio reúne proyectos e investigación donde el arte, el diseño y la tecnología se
+                        encuentran.
+                        Son experiencias interactivas que forman parte de una búsqueda que atraviesa mi recorrido como
+                        Diseñador Multimedial.
+                    </p>
+                </header>
+                <div id="immersive-grid" class="immersive-grid"></div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Metodología -->
+        <section id="process" class="section section-alt">
+            <div class="container">
+                <header class="section-header reveal">
+                    <span class="section-eyebrow">06 / Metodología de Trabajo</span>
+                    <h2 class="section-title">¿Cómo trabajo? Cada proyecto plantea una pregunta diferente</h2>
+                    <p class="section-subtitle">No todos los proyectos comienzan de la misma manera ni necesitan las
+                        mismas herramientas. Diseñar una interfaz, desarrollar una experiencia interactiva o construir
+                        una identidad visual implica comprender problemas y contextos diferentes. Por eso, no trabajo
+                        siguiendo una receta cerrada. Adapto el proceso a cada desafío: comprender antes de proponer,
+                        explorar antes de definir y validar antes de implementar.</p>
+                </header>
+
+                <div class="process-wrapper reveal">
+                    <div class="process-steps" role="tablist" aria-label="Etapas del proceso de diseño">
                     </div>
-                    <div class="project-card" data-category="web dev">
-                        <img src="src/project-card-6.svg" alt="Vista previa del proyecto Crónicas de Pasteur">
-                        <div class="project-card-text">
-                            <h3>Artimañas</h3>
-                            <p>Landing-page responsiva para Artimañas orientada a exhibir información sobre qué es este
-                                festival, acceso a ediciones pasadas y contenido relacionado. </p>
-                            <a href="https://taller5.ludic.cc/artimanias/" class="project-link"
-                                aria-label="Ver Artimanas" target="_blank"><img
-                                    src="src/project-link.svg" alt="Ver proyecto"></a>
-                        </div>
-                    </div>
-                    <div class="project-card" data-category="uxui web">
-                        <img src="src/project-card-2.svg" alt="Vista previa del proyecto Rolling Stone Colombia">
-                        <div class="project-card-text">
-                            <h3>Rolling Stone Colombia</h3>
-                            <p>Rediseño del sitio web de Rolling Stone Colombia, con foco en música y cultura. Se
-                                optimizó la arquitectura de la información y se mejoraron secciones clave como Inicio,
-                                Notas y Perfiles.</p>
-                            <a href="https://www.behance.net/gallery/187337059/Rediseno-Web-Rolling-Stone-Colombia"
-                                class="project-link" aria-label="Ver proyecto Rolling Stone Colombia"
-                                target="_blank"><img src="src/project-link.svg" alt="Ver proyecto"></a>
-                        </div>
-                    </div>
-                    <div class="project-card" data-category="uxui web">
-                        <img src="src/project-card-3.svg" alt="Vista previa del proyecto VINO TECA">
-                        <div class="project-card-text">
-                            <h3>VINO-TECA</h3>
-                            <p>Landing-page para VINO-TECA orientada a atraer nuevos clientes, con diseño enfocado en la
-                                promoción de marca y una llamada a la acción efectiva</p>
-                            <a href="https://www.behance.net/gallery/186632429/Diseno-web-Landing-page"
-                                class="project-link" aria-label="Ver proyecto VINO TECA" target="_blank"><img
-                                    src="src/project-link.svg" alt="Ver proyecto"></a>
-                        </div>
-                    </div>
-                    <div class="project-card" data-category="grafico">
-                        <img src="src/project-card-4.svg" alt="Vista previa del proyecto Graciela Lacoste">
-                        <div class="project-card-text">
-                            <h3>Graciela Lacoste</h3>
-                            <p>Diseño de una voucher-card para regalar en formato físico, combinando la estética visual
-                                y funcional, ideal para promociones personalizadas.</p>
-                            <a href="https://www.behance.net/gallery/194318281/Voucher-card-Masajista-Graciela-Lacoste"
-                                class="project-link" aria-label="Ver proyecto Graciela Lacoste" target="_blank"><img
-                                    src="src/project-link.svg" alt="Ver proyecto"></a>
-                        </div>
-                    </div>
-                    <div class="project-card" data-category="grafico">
-                        <img src="src/project-card-5.svg" alt="Vista previa del proyecto Cucusitas">
-                        <div class="project-card-text">
-                            <h3>Cucusita’s</h3>
-                            <p>Branding, logotipo e identidad visual desarrollados a partir del concepto propuesto por
-                                el cliente, transmitiendo elegancia, sofisticación y originalidad.</p>
-                            <a href="https://www.behance.net/gallery/194308269/Branding-logotipo-Cucusitas-Accesorios"
-                                class="project-link" aria-label="Ver proyecto Cucusitas" target="_blank"><img
-                                    src="src/project-link.svg" alt="Ver proyecto"></a>
-                        </div>
+                    <div class="process-detail-panel" id="process-panel" role="tabpanel" aria-live="polite">
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="cta">
-            <div class="container-sm">
-                <h2>¡Trabajemos juntos!</h2>
-                <a href="mailto:marcoseja01@gmail.com" class="btn">Enviar correo</a>
+        <!-- Habilidades -->
+        <section id="skills" class="section">
+            <div class="container">
+                <header class="section-header reveal">
+                    <span class="section-eyebrow">05 / Herramientas</span>
+                    <h2 class="section-title">Herramientas para materializar ideas</h2>
+                    <p class="section-subtitle">Cada proyecto requiere herramientas diferentes. Este es el conjunto de
+                        tecnologías y entornos con los que trabajo habitualmente.</p>
+                </header>
+
+                <div id="skills-container" class="skills-bento reveal"></div>
+            </div>
+        </section>
+
+        <!-- Contacto-->
+        <section id="contact" class="section">
+            <div class="container contact-grid">
+                <div class="contact-info reveal">
+                    <span class="section-eyebrow">07 / Contacto</span>
+                    <h2 class="contact-cta-title">¿Tenés una idea, proyecto o desafío? Conversemos :)</h2>
+                    <p class="contact-desc">
+                        Me interesa conocer ideas, proyectos y encontrar nuevas oportunidades para
+                        trabajar junto a personas y equipos de distintas disciplinas.
+
+                        Si estás pensando o desarrollando un producto digital, me gustaría conocer de qué se trata.
+                    </p>
+
+                    <div class="contact-channels">
+                        <a href="mailto:marcoseja01@gmail.com" class="channel-card">
+                            <span class="channel-value">marcoseja01@gmail.com</span>
+                        </a>
+
+                        <div class="social-links-row">
+                            <a href="https://www.linkedin.com/in/marcoseja/" target="_blank" rel="noopener noreferrer"
+                                class="social-pill" aria-label="LinkedIn de Marcos Juárez Agüero">
+                                LinkedIn ↗
+                            </a>
+                            <a href="https://github.com/MarcosPrograma" target="_blank" rel="noopener noreferrer"
+                                class="social-pill" aria-label="GitHub de Marcos Juárez Agüero">
+                                GitHub ↗
+                            </a>
+                            <a href="https://www.behance.net/marcosjurez" target="_blank" rel="noopener noreferrer"
+                                class="social-pill" aria-label="Behance de Marcos Juárez Agüero">
+                                Behance ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>Diseñado y desarrollado por Marcos Juárez Agüero</p>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/marcoseja/" aria-label="LinkedIn" target="_blank"
-                    rel="noopener noreferrer"><img src="src/in.svg" alt="Logo de LinkedIn"></a>
-                <a href="https://www.behance.net/marcosjurez" aria-label="Behance" target="_blank"
-                    rel="noopener noreferrer"><img src="src/be.svg" alt="Logo de Behance"></a>
-                <a href="https://github.com/MarcosPrograma" aria-label="Github" target="_blank"
-                    rel="noopener noreferrer"><img src="src/git.svg" alt="Logo de GitHub"></a>
-            </div>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="current-year">2026</span> Diseñado y desarrollado por Marcos Juárez Agüero</p>
+            <p class="footer-note">Diseñar también es encontrar nuevas formas de conectar</p>
         </div>
     </footer>
 
-    <script src="main.js"></script>
+    <!-- Modal -->
+    <dialog id="project-modal" class="project-modal" aria-labelledby="modal-title">
+        <div class="modal-container">
+            <button id="modal-close" class="modal-close" aria-label="Cerrar detalle del proyecto">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </dialog>
+
+    <script type="module" src="./js/app.js"></script>
 </body>
 
 </html>
