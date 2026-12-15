@@ -47,7 +47,7 @@
                     <li><a href="#services" class="nav-link">Servicios</a></li>
                     <li><a href="#projects" class="nav-link">Proyectos</a></li>
                     <li><a href="#immersive" class="nav-link">Experiencias Interactivas</a></li>
-                    <li><a href="#contact" class="nav-link">Contacto</a></li>
+                    <li><a href="#contact" class="nav-cta">Contacto</a></li>
                 </ul>
             </nav>
 
@@ -82,7 +82,7 @@
                     </div>
 
                     <h1 class="hero-title">
-                        ¡Hola, soy Marcos!
+                        ¡Hola, soy Marcos! <span id="hero-emoticon" class="hero-emoticon" aria-hidden="true">;)</span>
                         <span class="hero-role">Diseñador Multimedial · UX/UI Designer · Frontend Developer</span>
                     </h1>
 
@@ -108,29 +108,71 @@
                     </div>
                 </div>
 
-                <aside class="hero-visual reveal" aria-label="Tarjeta interactiva de perfil">
-                    <div class="interactive-card" id="tilt-card">
-                        <div class="card-glow"></div>
+                <aside class="hero-visual reveal" aria-label="Lobo marino meteorológico interactivo">
+                    <div class="interactive-card sea-lion-card" id="tilt-card">
+                        <div class="card-glow" aria-hidden="true"></div>
+
                         <div class="card-header-meta">
-                            <span class="mono-tag">UX / UI / CREATIVE DEV</span>
-                            <span class="mono-tag">LA PLATA, AR</span>
+                            <span class="mono-tag">LOBITO DEL CLIMA</span>
+                            <label for="weather-city-select" class="sr-only">Seleccionar ciudad o país</label>
+                            <select id="weather-city-select" class="weather-select"
+                                aria-label="Seleccionar ciudad para ver el clima">
+                                <option value="bsas" selected>Buenos Aires, Argentina</option>
+                                <option value="tokyo">Tokio, Japón</option>
+                                <option value="reykjavik">Reykjavik, Islandia</option>
+                                <option value="nyc">Nueva York, EE. UU.</option>
+                                <option value="madrid">Madrid, España</option>
+                            </select>
                         </div>
-                        <div class="card-metrics">
-                            <div class="metric">
-                                <span class="metric-value">WCAG</span>
-                                <span class="metric-label">Diseño Accesible</span>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-value">WebAR</span>
-                                <span class="metric-label">Mediación Cultural</span>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-value">UI Sys</span>
-                                <span class="metric-label">Design Systems</span>
-                            </div>
+
+                        <!-- Ilustración SVG interactiva del lobo marino característico -->
+                        <div class="sea-lion-stage">
+                            <svg id="sea-lion-svg" class="sea-lion-svg" viewBox="0 0 260 165" width="260" height="165"
+                                role="img" aria-label="Lobo marino indicador del clima">
+                                <!-- Sol o gotas dinámicas según estado -->
+                                <g id="weather-ambient-layer"></g>
+
+                                <!-- Roca base -->
+                                <path class="rock-base"
+                                    d="M24 148 C42 128, 86 124, 136 126 C184 128, 218 134, 238 148 Z" />
+
+                                <!-- Aleta trasera -->
+                                <path class="lion-body"
+                                    d="M182 118 C206 112, 226 118, 232 129 C218 134, 198 132, 180 126 Z" />
+
+                                <!-- Cuerpo y cuello del lobo marino -->
+                                <path class="lion-body"
+                                    d="M58 128 C54 102, 64 74, 82 54 C92 43, 104 38, 114 42 C126 46, 128 62, 122 76 C142 84, 168 96, 190 112 C196 117, 194 126, 184 128 C148 132, 98 134, 58 128 Z" />
+
+                                <!-- Aleta delantera -->
+                                <path class="lion-fin"
+                                    d="M98 106 C84 118, 82 132, 96 135 C110 137, 120 124, 120 110 Z" />
+
+                                <!-- Hocico y cabeza -->
+                                <path class="lion-head"
+                                    d="M84 48 C72 48, 62 54, 60 62 C59 68, 66 72, 76 71 C86 70, 96 64, 100 55 Z" />
+                                <circle class="lion-eye" cx="86" cy="52" r="2.6" />
+                                <circle class="lion-nose" cx="62" cy="61" r="2.8" />
+                                <path class="lion-whiskers" d="M68 65 L54 63 M69 67 L55 69 M74 63 L86 65" />
+
+                                <!-- Efecto de "mojado" / lluvia sobre el lomo -->
+                                <path id="wet-sheen" class="wet-sheen" d="M86 58 C112 76, 152 94, 184 114" fill="none"
+                                    stroke-linecap="round" />
+                            </svg>
                         </div>
+
+                        <!-- Lectura climática -->
+                        <div class="weather-readout" id="weather-readout" aria-live="polite">
+                            <div class="weather-top-row">
+                                <span id="weather-city-label" class="weather-city">Buenos Aires, AR</span>
+                                <span id="weather-temp" class="weather-temp">--°C</span>
+                            </div>
+                            <div id="weather-condition" class="weather-condition">Consultando clima...</div>
+                            <p id="weather-message" class="weather-message">Cargando predicción del lobo marino...</p>
+                        </div>
+
                         <div class="card-footer-node">
-                            <code>const vision = arte + diseño + tecnología;</code>
+                            <code>import { vision } from "./arte + diseño + tecnología";</code>
                         </div>
                     </div>
                 </aside>
@@ -350,36 +392,60 @@
 
         <!-- Contacto-->
         <section id="contact" class="section">
-            <div class="container contact-grid">
-                <div class="contact-info reveal">
+            <div class="container contact-direct">
+                <div class="contact-direct-inner reveal">
                     <span class="section-eyebrow">07 / Contacto</span>
                     <h2 class="contact-cta-title">¿Tenés una idea, proyecto o desafío? Conversemos :)</h2>
                     <p class="contact-desc">
                         Me interesa conocer ideas, proyectos y encontrar nuevas oportunidades para
                         trabajar junto a personas y equipos de distintas disciplinas.
-
+                    </p>
+                    <p class="contact-desc">
                         Si estás pensando o desarrollando un producto digital, me gustaría conocer de qué se trata.
                     </p>
 
-                    <div class="contact-channels">
-                        <a href="mailto:marcoseja01@gmail.com" class="channel-card">
-                            <span class="channel-value">marcoseja01@gmail.com</span>
+                    <div class="contact-actions-row">
+                        <a href="mailto:marcoseja01@gmail.com" class="btn btn-primary contact-mail-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <span>Enviar correo a marcoseja01@gmail.com</span>
                         </a>
 
-                        <div class="social-links-row">
-                            <a href="https://www.linkedin.com/in/marcoseja/" target="_blank" rel="noopener noreferrer"
-                                class="social-pill" aria-label="LinkedIn de Marcos Juárez Agüero">
-                                LinkedIn ↗
-                            </a>
-                            <a href="https://github.com/MarcosPrograma" target="_blank" rel="noopener noreferrer"
-                                class="social-pill" aria-label="GitHub de Marcos Juárez Agüero">
-                                GitHub ↗
-                            </a>
-                            <a href="https://www.behance.net/marcosjurez" target="_blank" rel="noopener noreferrer"
-                                class="social-pill" aria-label="Behance de Marcos Juárez Agüero">
-                                Behance ↗
-                            </a>
-                        </div>
+                        <button type="button" id="copy-email-btn" class="btn btn-secondary copy-btn"
+                            aria-label="Copiar dirección de correo marcoseja01@gmail.com">
+                            <svg id="copy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                            </svg>
+                            <svg id="check-icon" class="is-hidden" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span id="copy-btn-label">Copiar dirección</span>
+                        </button>
+                    </div>
+
+                    <p id="copy-email-status" class="copy-status" role="status" aria-live="polite"></p>
+
+                    <div class="social-links-row social-links-centered">
+                        <a href="https://www.linkedin.com/in/marcoseja/" target="_blank" rel="noopener noreferrer"
+                            class="social-pill" aria-label="LinkedIn de Marcos Juárez Agüero">
+                            LinkedIn ↗
+                        </a>
+                        <a href="https://github.com/MarcosPrograma" target="_blank" rel="noopener noreferrer"
+                            class="social-pill" aria-label="GitHub de Marcos Juárez Agüero">
+                            GitHub ↗
+                        </a>
+                        <a href="https://www.behance.net/marcosjurez" target="_blank" rel="noopener noreferrer"
+                            class="social-pill" aria-label="Behance de Marcos Juárez Agüero">
+                            Behance ↗
+                        </a>
                     </div>
                 </div>
             </div>

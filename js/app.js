@@ -1,20 +1,65 @@
-import { PROJECTS, IMMERSIVE_WORKS, SKILLS, PROCESS_STEPS } from './data.js';
+import { PROJECTS, IMMERSIVE_WORKS, TOOL_GROUPS, PROCESS_STEPS } from './data.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initNavigation();
+  initHeroEmoticons();
   initHeroCanvas();
   initTiltCard();
+  initSeaLionWeather()
   renderProjects('all');
   initProjectFilters();
   renderImmersive();
   renderSkills();
   initProcessTimeline();
+  initDirectContact();
   initScrollReveal();
 
   const yearEl = document.getElementById('current-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 });
+
+function getToolSvg(iconKey) {
+  const icons = {
+    figma: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h4v6H8a3 3 0 0 1 0-6Zm4 0h4a3 3 0 0 1 0 6h-4V3Zm-4 6h4v6H8a3 3 0 0 1 0-6Zm4 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm-4 6h4v3a3 3 0 1 1-6 0v-3h2Z"/></svg>`,
+    adobe: `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M13.966 4H21v16l-7.034-16ZM10.034 4H3v16L10.034 4ZM12 9.4 16.2 20h-2.7l-1.2-3.2H9.3L12 9.4Z"/></svg>`,
+    html: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16l-1.8 15.5L12 21l-6.2-2.5L4 3Z"/><path d="M8 8h8l-.3 3.5H9.5l.2 2.5H15l-.4 3.5L12 18.5l-2.6-1-.2-2"/></svg>`,
+    css: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16l-1.8 15.5L12 21l-6.2-2.5L4 3Z"/><path d="M15.5 8H8.5l.3 3h6.4l-.4 5-2.7 1-2.7-1-.2-2"/></svg>`,
+    js: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 11v5a2 2 0 0 1-3 1.7M16.5 11.5a2 2 0 0 0-3 1.5c0 2 3 1.5 3 3.5a2 2 0 0 1-3.2 1.6"/></svg>`,
+    bootstrap: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 8h4.5a2.5 2.5 0 0 1 0 5H9V8Zm0 5h5a2.5 2.5 0 0 1 0 5H9v-5Z"/></svg>`,
+    tailwind: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12c1.2-2.8 3.2-4 6-4 4.2 0 4.7 3.2 7.5 3.2 1.5 0 2.7-.7 3.5-2-1.2 2.8-3.2 4-6 4-4.2 0-4.7-3.2-7.5-3.2-1.5 0-2.7.7-3.5 2Zm-2 5c1.2-2.8 3.2-4 6-4 4.2 0 4.7 3.2 7.5 3.2 1.5 0 2.7-.7 3.5-2-1.2 2.8-3.2 4-6 4-4.2 0-4.7-3.2-7.5-3.2-1.5 0-2.7.7-3.5 2Z"/></svg>`,
+    threejs: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 3 21 19 3 19"/><polygon points="12 9 16.5 17 7.5 17"/></svg>`,
+    react: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/></svg>`,
+    git: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 12l9 9 9-9-9-9Z"/><circle cx="12" cy="8.5" r="1.5"/><circle cx="12" cy="15.5" r="1.5"/><circle cx="15.5" cy="12" r="1.5"/><path d="M12 10v4M12 12h2"/></svg>`,
+    github: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>`,
+    arduino: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/><path d="M6.2 12h3.6M8 10.2v3.6M14.2 12h3.6"/></svg>`,
+    esp32: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>`,
+    unity: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>`,
+    processing: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5h6a5 5 0 0 1 0 10H7V5Zm0 10v4"/></svg>`,
+    csharp: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 8.5a4.5 4.5 0 1 0 0 7"/><path d="M16.5 9v6M19 9v6M15 11h5M15 13h5"/></svg>`,
+    arcore: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 7.5v9L12 21l7.5-4.5v-9L12 3Z"/><circle cx="12" cy="12" r="2.5"/></svg>`
+  };
+
+  return icons[iconKey] || `<span class="tool-fallback">${iconKey.toUpperCase()}</span>`;
+}
+
+/* EMOTICONOS DINÁMICOS EN EL HERO */
+function initHeroEmoticons() {
+  const el = document.getElementById('hero-emoticon');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const emoticons = [';)', ':)', ':D', ':P', ':3', ':*','8)'];
+  let index = 0;
+
+  setInterval(() => {
+    el.classList.add('is-swapping');
+    setTimeout(() => {
+      index = (index + 1) % emoticons.length;
+      el.textContent = emoticons[index];
+      el.classList.remove('is-swapping');
+    }, 180);
+  }, 2200);
+}
 
 /* 1. TEMA CLARO / OSCURO CON PERSISTENCIA */
 function initTheme() {
@@ -157,6 +202,128 @@ function initTiltCard() {
   });
 }
 
+function initSeaLionWeather() {
+  const card = document.getElementById('tilt-card');
+  const select = document.getElementById('weather-city-select');
+  const ambientLayer = document.getElementById('weather-ambient-layer');
+  const cityLabel = document.getElementById('weather-city-label');
+  const tempEl = document.getElementById('weather-temp');
+  const conditionEl = document.getElementById('weather-condition');
+  const messageEl = document.getElementById('weather-message');
+
+  if (!card || !select || !ambientLayer || !cityLabel || !tempEl || !conditionEl || !messageEl) return;
+
+  const CITIES = {
+    bsas: { label: 'Buenos Aires, AR', lat: -34.6037, lon: -58.3816 },
+    tokyo: { label: 'Tokio, JP', lat: 35.6762, lon: 139.6503 },
+    reykjavik: { label: 'Reykjavik, IS', lat: 64.1466, lon: -21.9426 },
+    nyc: { label: 'Nueva York, US', lat: 40.7128, lon: -74.006 },
+    madrid: { label: 'Madrid, ES', lat: 40.4168, lon: -3.7038 }
+  };
+
+const WEATHER_STATES = {
+    sunny: {
+      label: 'Soleado · Tiempo bueno',
+      message: 'Prepará el mate para ir a pasear ;)',
+      svg: `
+        <circle cx="212" cy="36" r="16" fill="#38BDF8" opacity="0.92" />
+        <g stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.85">
+          <line x1="212" y1="12" x2="212" y2="16" />
+          <line x1="212" y1="56" x2="212" y2="60" />
+          <line x1="188" y1="36" x2="192" y2="36" />
+          <line x1="232" y1="36" x2="236" y2="36" />
+          <line x1="195" y1="19" x2="198" y2="22" />
+          <line x1="226" y1="50" x2="229" y2="53" />
+          <line x1="229" y1="19" x2="226" y2="22" />
+          <line x1="198" y1="50" x2="195" y2="53" />
+        </g>
+      `
+    },
+    rain: {
+      label: 'Lluvia',
+      message: 'Pensá un outfit que combine con tu paraguas :)',
+      svg: `
+        <g stroke="#F472B6" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+          <line x1="110" y1="24" x2="104" y2="38" />
+          <line x1="142" y1="18" x2="136" y2="32" />
+          <line x1="174" y1="26" x2="168" y2="40" />
+          <line x1="204" y1="20" x2="198" y2="34" />
+        </g>
+      `
+    },
+    cloudy: {
+      label: 'Inestabilidad · Nublado',
+      message: "Ta helao', llevate un abrigo y guantes",
+      svg: `
+        <path d="M176 42 H218 A11 11 0 0 0 218 20 A14 14 0 0 0 191 17 A10 10 0 0 0 176 42 Z" fill="#A855F7" opacity="0.72" />
+      `
+    },
+    severe: {
+      label: 'Fenómeno · Inestabilidad',
+      message: 'Mejor quedarse en casa, mirando una película, leyendo o jugando videojuegos.',
+      svg: `
+        <path d="M174 38 H222 A11 11 0 0 0 222 16 A14 14 0 0 0 195 13 A10 10 0 0 0 174 38 Z" fill="#9333EA" opacity="0.85" />
+        <polyline points="198,38 191,52 201,52 194,66" fill="none" stroke="#E9D5FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      `
+    }
+  };
+
+  function mapWmoCodeToState(code) {
+    if (code === 0 || code === 1) return 'sunny';
+    if (code === 2 || code === 3 || code === 45 || code === 48) return 'cloudy';
+    if (code >= 95) return 'severe';
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
+    if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return 'severe';
+    return 'cloudy';
+  }
+
+  function applyWeatherState(cityKey, tempText, stateKey) {
+    const city = CITIES[cityKey] || CITIES.bsas;
+    const state = WEATHER_STATES[stateKey] || WEATHER_STATES.cloudy;
+
+    card.setAttribute('data-weather', stateKey);
+    cityLabel.textContent = city.label;
+    tempEl.textContent = tempText;
+    conditionEl.textContent = state.label;
+    messageEl.textContent = state.message;
+    ambientLayer.innerHTML = state.svg;
+  }
+
+  async function loadCityWeather(cityKey) {
+    const city = CITIES[cityKey] || CITIES.bsas;
+    conditionEl.textContent = 'Actualizando...';
+
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,weather_code&timezone=auto`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Error de red');
+      const data = await res.json();
+      const temp = Math.round(data.current?.temperature_2m);
+      const code = data.current?.weather_code;
+      const stateKey = mapWmoCodeToState(code);
+
+      applyWeatherState(cityKey, `${temp}°C`, stateKey);
+    } catch {
+      // Fallback elegante si no hay conexión o se bloquea la API
+      const fallbackByCity = {
+        bsas: { temp: '24°C', state: 'sunny' },
+        tokyo: { temp: '14°C', state: 'cloudy' },
+        reykjavik: { temp: '3°C', state: 'rain' },
+        nyc: { temp: '6°C', state: 'cloudy' },
+        madrid: { temp: '12°C', state: 'sunny' }
+      };
+      const fb = fallbackByCity[cityKey] || fallbackByCity.bsas;
+      applyWeatherState(cityKey, fb.temp, fb.state);
+    }
+  }
+
+  select.addEventListener('change', () => {
+    loadCityWeather(select.value);
+  });
+
+  loadCityWeather(select.value);
+}
+
 /* 5. RENDERIZADO Y FILTRADO DE PROYECTOS */
 function renderProjects(filter) {
   const grid = document.getElementById('projects-grid');
@@ -166,30 +333,36 @@ function renderProjects(filter) {
     ? PROJECTS
     : PROJECTS.filter(p => p.tags.includes(filter));
 
-  grid.innerHTML = filtered.map(project => `
-    <article class="project-card">
-      <div class="project-thumb">
-        <img src="${project.image}" alt="Vista previa de ${project.title}" loading="lazy" decoding="async" />
-        <span class="project-category-badge">${project.category}</span>
-      </div>
-      <div class="project-body">
-        <h3 class="project-title">${project.title}</h3>
-        <p class="project-desc">${project.summary}</p>
-        <p class="project-role"><strong>Rol:</strong> ${project.role}</p>
-        <div class="project-tools">
-          ${project.tools.map(t => `<span class="tool-tag">${t}</span>`).join('')}
-        </div>
-        <div class="project-actions">
-          <button class="link-arrow" data-case-id="${project.id}">Ver caso de estudio →</button>
-          <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="link-arrow">Explorar proyecto ↗</a>
-        </div>
-      </div>
-    </article>
-  `).join('');
+  grid.innerHTML = filtered.map(project => {
+    const actions = [
+      project.caseStudyUrl
+        ? `<a href="${project.caseStudyUrl}" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver caso de estudio ↗</a>`
+        : '',
+      project.projectUrl
+        ? `<a href="${project.projectUrl}" target="_blank" rel="noopener noreferrer" class="link-arrow">Explorar proyecto ↗</a>`
+        : ''
+    ].filter(Boolean).join('');
 
-  grid.querySelectorAll('[data-case-id]').forEach(btn => {
-    btn.addEventListener('click', () => openProjectModal(btn.dataset.caseId));
-  });
+    return `
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="${project.image}" alt="Vista previa de ${project.title}" loading="lazy" decoding="async" />
+          <span class="project-category-badge">${project.category}</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">${project.title}</h3>
+          <p class="project-desc">${project.summary}</p>
+          <p class="project-role"><strong>Rol:</strong> ${project.role}</p>
+          <div class="project-tools">
+            ${project.tools.map(t => `<span class="tool-tag">${t}</span>`).join('')}
+          </div>
+          <div class="project-actions">
+            ${actions}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
 }
 
 function initProjectFilters() {
@@ -205,37 +378,6 @@ function initProjectFilters() {
       renderProjects(btn.dataset.filter);
     });
   });
-}
-
-function openProjectModal(id) {
-  const project = PROJECTS.find(p => p.id === id);
-  const modal = document.getElementById('project-modal');
-  const body = document.getElementById('modal-body');
-  const closeBtn = document.getElementById('modal-close');
-  if (!project || !modal || !body) return;
-
-  body.innerHTML = `
-    <span class="section-eyebrow">${project.category}</span>
-    <h2 id="modal-title" style="font-family: var(--font-display); margin-bottom: 14px;">${project.title}</h2>
-    <p style="color: var(--text-secondary); margin-bottom: 18px;">${project.summary}</p>
-    <div style="display: grid; gap: 14px; margin-bottom: 22px;">
-      <div class="highlight-box">
-        <h3>Desafío UX / Técnico</h3>
-        <p>${project.problem}</p>
-      </div>
-      <div class="highlight-box">
-        <h3>Solución Implementada</h3>
-        <p>${project.solution}</p>
-      </div>
-    </div>
-    <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Abrir enlace externo ↗</a>
-  `;
-
-  modal.showModal();
-  closeBtn?.addEventListener('click', () => modal.close(), { once: true });
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.close();
-  }, { once: true });
 }
 
 /* 6. SECCIÓN ESPECIAL: EXPERIENCIAS INMERSIVAS */
@@ -262,16 +404,21 @@ function renderSkills() {
   const container = document.getElementById('skills-container');
   if (!container) return;
 
-  container.innerHTML = SKILLS.map(skill => `
-    <div class="skill-item">
-      <div class="skill-top">
-        <span class="skill-name">${skill.name}</span>
-        <span class="skill-domain">${skill.domain}</span>
-      </div>
-      <div class="skill-bar" role="progressbar" aria-valuenow="${skill.level}" aria-valuemin="0" aria-valuemax="100" aria-label="Nivel de dominio en ${skill.name}">
-        <div class="skill-fill" style="width: ${skill.level}%"></div>
-      </div>
-    </div>
+  container.innerHTML = TOOL_GROUPS.map(group => `
+    <article class="tool-group-card">
+      <header class="tool-group-header">
+        <h3 class="tool-group-title">${group.title}</h3>
+        <p class="tool-group-desc">${group.description}</p>
+      </header>
+      <ul class="tool-logo-grid" aria-label="Herramientas de ${group.title}">
+        ${group.tools.map(tool => `
+          <li class="tool-logo-item" title="${tool.name}" aria-label="${tool.name}">
+            ${getToolSvg(tool.icon)}
+            <span class="sr-only">${tool.name}</span>
+          </li>
+        `).join('')}
+      </ul>
+    </article>
   `).join('');
 }
 
@@ -328,4 +475,40 @@ function initScrollReveal() {
   }, { threshold: 0.12 });
 
   targets.forEach(el => observer.observe(el));
+}
+
+/* CONTACTO */
+function initDirectContact() {
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyIcon = document.getElementById('copy-icon');
+  const checkIcon = document.getElementById('check-icon');
+  const label = document.getElementById('copy-btn-label');
+  const status = document.getElementById('copy-email-status');
+  if (!copyBtn || !status) return;
+
+  let resetTimer;
+
+  copyBtn.addEventListener('click', async () => {
+    const email = 'marcoseja01@gmail.com';
+    clearTimeout(resetTimer);
+
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.classList.add('is-copied');
+      copyIcon?.classList.add('is-hidden');
+      checkIcon?.classList.remove('is-hidden');
+      if (label) label.textContent = 'Copiado';
+      status.textContent = `Dirección copiada: ${email}`;
+    } catch {
+      status.textContent = `Escríbeme directamente a ${email}`;
+    }
+
+    resetTimer = setTimeout(() => {
+      copyBtn.classList.remove('is-copied');
+      copyIcon?.classList.remove('is-hidden');
+      checkIcon?.classList.add('is-hidden');
+      if (label) label.textContent = 'Copiar dirección';
+      status.textContent = '';
+    }, 2600);
+  });
 }
