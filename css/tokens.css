@@ -11,6 +11,7 @@
     --accent-primary: #38BDF8;
     --accent-hover: #0EA5E9;
     --accent-soft: rgba(56, 189, 248, 0.14);
+    --btn-primary-text: #0B0B0B;
 
     /* Espaciados y radios*/
     --radius-sm: 8px;
@@ -35,6 +36,7 @@
   --text-primary: #FFFFFF;
   --text-secondary: #A3ABB8;
   --text-muted: #768091;
+  --btn-primary-text: #0B0B0B;
   --header-bg: rgba(11, 11, 11, 0.82);
   --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
 }
@@ -53,6 +55,7 @@
   --accent-primary: #0284C7;
   --accent-hover: #0369A1;
   --accent-soft: rgba(2, 132, 199, 0.1);
+  --btn-primary-text: #FFFFFF;
   --header-bg: rgba(255, 255, 255, 0.86);
   --shadow-card: 0 18px 36px -12px rgba(11, 11, 11, 0.08);
 }

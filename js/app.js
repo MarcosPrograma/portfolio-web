@@ -385,18 +385,41 @@ function renderImmersive() {
   const container = document.getElementById('immersive-grid');
   if (!container) return;
 
-  container.innerHTML = IMMERSIVE_WORKS.map(item => `
-    <article class="immersive-card">
-      <div>
-        <div class="immersive-type">${item.type}</div>
-        <h3>${item.title}</h3>
-        <p>${item.description}</p>
-      </div>
-      <div class="project-tools" style="margin-bottom: 0;">
-        ${item.tech.map(t => `<span class="tool-tag" style="background:#1A2029; color:#E2E8F0; border-color:rgba(56,189,248,0.25);">${t}</span>`).join('')}
-      </div>
-    </article>
-  `).join('');
+  container.innerHTML = IMMERSIVE_WORKS.map(item => {
+    const mediaBlock = item.youtubeId
+      ? `
+        <div class="immersive-media immersive-media--video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.youtubeId)}"
+            title="Video de ${item.title}"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      `
+      : item.image
+        ? `
+          <div class="immersive-media">
+            <img src="${item.image}" alt="Registro visual de ${item.title}" loading="lazy" decoding="async" />
+          </div>
+        `
+        : '';
+
+    return `
+      <article class="immersive-card">
+        <div>
+          ${mediaBlock}
+          <div class="immersive-type">${item.type}</div>
+          <h3>${item.title}</h3>
+          <p>${item.description}</p>
+        </div>
+        <div class="project-tools" style="margin-bottom: 0;">
+          ${item.tech.map(t => `<span class="tool-tag">${t}</span>`).join('')}
+        </div>
+      </article>
+    `;
+  }).join('');
 }
 
 /* 7. HABILIDADES */
