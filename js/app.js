@@ -545,6 +545,7 @@ function initHeroIdentityCard() {
 
     if (nextMode === 'dev') {
       clearDesignSequence();
+      card.removeAttribute('data-design-badge');
       if (fileLabel) fileLabel.textContent = config.fileName;
       if (statusLabel) {
         statusLabel.innerHTML = `<span class="identity-status-dot" aria-hidden="true"></span>${config.statusLabel}`;
@@ -562,6 +563,7 @@ function initHeroIdentityCard() {
       }, 140);
     } else {
       clearDevSequence();
+      card.setAttribute('data-design-badge', 'active');
       if (fileLabel) fileLabel.textContent = 'Marquitos';
       if (statusLabel) {
         statusLabel.innerHTML = `<span class="identity-status-dot" aria-hidden="true"></span>DESIGN MODE`;
