@@ -8,8 +8,20 @@ export const PROJECTS = [
         summary: 'Sitio web interactivo que realiza una musealización virtual de la historia de Pasteur mediante la exhibición de datos históricos con imágenes, sonido, video y texto.',
         role: 'Diseñador UX/UI & Desarrollador Web',
         tools: ['Figma', 'HTML5', 'CSS3', 'JavaScript', 'Three.js', 'Blender'],
-        caseStudyUrl: 'https://www.behance.net/',
+        caseStudyUrl: 'https://www.behance.net/gallery/215527405/Cronicas-de-Pasteur-UXUI-Case-Study',
         projectUrl: 'https://cronicas-pasteur-web-socket.vercel.app/'
+    },
+    {
+        id: 'alas-raices',
+        title: 'Alas Raíces',
+        category: 'UX/UI',
+        tags: ['UX/UI', 'Web'],
+        image: './src/project-card-7.webp',
+        summary: 'Diseño de un sitio web institucional para la Fundación Alas Raíces, visibilizando el impacto territorial de sus proyectos en comunidades originarias, con una conversión ágil de donaciones o alianzas.',
+        role: 'Diseñador UX/UI',
+        tools: ['Figma', 'Adobe Creative Suite'],
+        caseStudyUrl: 'https://www.behance.net/gallery/254194707/Alas-Raices-Landing-Page-UXUI',
+        projectUrl: 'https://alasraices.org/'
     },
     {
         id: 'rolling-stone',
@@ -34,6 +46,28 @@ export const PROJECTS = [
         caseStudyUrl: 'https://www.behance.net/gallery/186632429/VINO-TECA-Landing-Page-UXUI'
     },
     {
+        id: 'analia-valdez',
+        title: 'Analía Valdez',
+        category: 'UX/UI',
+        tags: ['UX/UI', 'Web'],
+        image: './src/project-card-8.webp',
+        summary: 'Diseño de un ecommerce para el emprendimiento de indumentaria Analía Valdez, desarrollando un catálogo para mostrar sus productos e incorporar un flujo de compra por medio de WhatsApp.',
+        role: 'Diseñador UX/UI',
+        tools: ['Figma', 'Adobe Creative Suite'],
+        caseStudyUrl: 'https://www.behance.net/gallery/254209735/e-commerce-Analia-Valdez-UXUI',
+    },
+    {
+        id: 'molina-campos',
+        title: 'Museo Molina Campos',
+        category: 'Gráfico',
+        tags: ['Gráfico'],
+        image: './src/project-card-9.webp',
+        summary: 'Diseño Visual y Social Media para el Museo Molina Campos, ampliando el acercamiento a la exposición y contemplando la experiencia presencial y digital, generando nuevas oportunidades de interacción con el público.',
+        role: 'Diseñador Gráfico',
+        tools: ['Adobe Creative Suite'],
+        caseStudyUrl: 'https://www.behance.net/gallery/259969593/Museo-Molina-Campos-Diseno-Visual-Social-Media',
+    },
+    {
         id: 'graciela-lacoste',
         title: 'Graciela Lacoste',
         category: 'Gráfico',
@@ -50,7 +84,7 @@ export const PROJECTS = [
         category: 'Gráfico',
         tags: ['Gráfico'],
         image: './src/project-card-5.webp',
-        summary: 'Diseño de una voucher-card para regalar en formato físico, combinando la estética visual y funcional, ideal para promociones personalizadas.',
+        summary: 'Diseño de la identidad visual a partir de un concepto, manteniendo la relación con la propuesta del emprendimiento sobre moda femenina, su elegancia y originalidad',
         role: 'Diseñador Gráfico',
         tools: ['Adobe Creative Suite'],
         caseStudyUrl: 'https://www.behance.net/gallery/194308269/Cucusitas-Accesorios-Brandinga'
@@ -67,6 +101,8 @@ export const PROJECTS = [
         projectUrl: 'https://taller5.ludic.cc/artimanias/'
     }
 ];
+
+/* =============================================================== */
 
 export const IMMERSIVE_WORKS = [
     {
@@ -102,6 +138,8 @@ export const IMMERSIVE_WORKS = [
         image: ''
     }
 ];
+
+/* =============================================================== */
 
 export const TOOL_GROUPS = [
     {
@@ -144,6 +182,8 @@ export const TOOL_GROUPS = [
     }
 ];
 
+/* =============================================================== */
+
 export const PROCESS_STEPS = [
     {
         number: '01',
@@ -182,3 +222,58 @@ export const PROCESS_STEPS = [
         deliverables: ['Iterar', 'Iterar', 'Y seguir iterando para mejorar la solución']
     }
 ];
+
+/* =============================================================== */
+
+export const IDENTITY_CARD_CONFIG = {
+  fileName: 'marquitos.js',
+  statusLabel: 'ONLINE / RUNNING',
+  fullName: 'Marcos Juárez Agüero',
+  roleLabel: 'Diseñador Multimedial · UX/UI · Front-end',
+  location: {
+    city: 'La Plata, Buenos Aires',
+    country: 'Argentina',
+    coordinates: '−34.9214° S, −57.9544° W',
+    timezone: 'GMT-3'
+  },
+  portraitSrc: './src/marcos-lineart-glasses.png',
+  designChips: [
+    { id: 'ux-ui', label: 'UX/UI Designer', category: 'pro', slot: 'top-left', from: 'left', step: 2 },
+    { id: 'product', label: 'Frontend Dev', category: 'pro', slot: 'top-right', from: 'right', step: 2 },
+    { id: 'boca', label: 'Boca Juniors', category: 'personal', slot: 'mid-left', from: 'left', step: 3 },
+    { id: 'rock', label: 'Rock Nacional', category: 'personal', slot: 'mid-right', from: 'right', step: 3 },
+    { id: 'books-games', label: 'Libros & Videojuegos', category: 'personal', slot: 'bottom-left', from: 'bottom', step: 3 },
+    { id: 'identity-role', label: 'Diseñador Multimedial', category: 'identity', slot: 'top-center', from: 'top', step: 4 },
+    { id: 'mate', label: 'Fundamentalista del Mate', category: 'personal', slot: 'bottom-right', from: 'bottom', step: 4 },
+    //{ id: 'boca', label: 'Boca Juniors', category: 'personal', slot: 'lower-left', from: 'left', step: 5 },
+    //{ id: 'mate', label: 'Fundamentalista del Mate', category: 'personal', slot: 'lower-right', from: 'right', step: 5 },
+    //{ id: 'rock', label: 'Rock Nacional', category: 'personal', slot: 'side-left', from: 'left', step: 5 },
+    //{ id: 'books-games', label: 'Libros & Videojuegos', category: 'personal', slot: 'side-right', from: 'right', step: 5 }
+  ],
+  codeScript: [
+    { type: 'comment', text: '// Inicializando perfil personal', delayAfter: 260 },
+    { type: 'line', text: 'const marcos = {', delayAfter: 140 },
+    { type: 'line', text: '  name: "Marcos Juárez Agüero",', delayAfter: 120 },
+    { type: 'line', text: '  role: "Diseñador Multimedial",', delayAfter: 120 },
+    { type: 'line', text: '  location: "La Plata, Buenos Aires, Argentina",', delayAfter: 120 },
+    { type: 'line', text: '  coordinates: [-34.9214, -57.9544], // GMT-3', delayAfter: 140 },
+    { type: 'line', text: '};', delayAfter: 420 },
+    { type: 'blank', text: '', delayAfter: 160 },
+    { type: 'comment', text: '// Dependencias personales', delayAfter: 240 },
+    { type: 'line', text: 'import { BocaJuniors } from "./passions";', delayAfter: 130 },
+    { type: 'line', text: 'import { Mate } from "./daily-routine";', delayAfter: 130 },
+    { type: 'line', text: 'import { RockNacional, Wos } from "./favorites";', delayAfter: 420 },
+    { type: 'blank', text: '', delayAfter: 160 },
+    { type: 'comment', text: '// Profesional + creativo', delayAfter: 240 },
+    { type: 'line', text: 'import { UX_UI, ProductDesign } from "./design";', delayAfter: 130 },
+    { type: 'line', text: 'import { FrontEnd, ExperienciasInteractivas } from "./experiments";', delayAfter: 150 },
+    { type: 'blank', text: '', delayAfter: 150 },
+    { type: 'line', text: 'const interests = [', delayAfter: 120 },
+    { type: 'line', text: '  "Arte Electrónico",', delayAfter: 110 },
+    { type: 'line', text: '  "Sci-fi",', delayAfter: 110 },
+    { type: 'line', text: '  "Videojuegos",', delayAfter: 110 },
+    { type: 'line', text: '];', delayAfter: 360 },
+    { type: 'blank', text: '', delayAfter: 140 },
+    { type: 'line', text: 'export default marcos;', delayAfter: 3200 }
+  ]
+};

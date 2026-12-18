@@ -1,4 +1,4 @@
-import { PROJECTS, IMMERSIVE_WORKS, TOOL_GROUPS, PROCESS_STEPS } from './data.js';
+import { PROJECTS, IMMERSIVE_WORKS, TOOL_GROUPS, PROCESS_STEPS, IDENTITY_CARD_CONFIG } from './data.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroEmoticons();
   initHeroCanvas();
   initTiltCard();
-  initSeaLionWeather()
+  initHeroIdentityCard();
   renderProjects('all');
   initProjectFilters();
   renderImmersive();
@@ -48,7 +48,7 @@ function initHeroEmoticons() {
   const el = document.getElementById('hero-emoticon');
   if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const emoticons = [';)', ':)', ':D', ':P', ':3', ':*','8)'];
+  const emoticons = [';)', ':)', ':D', ':P', ':3', ':*', '8)'];
   let index = 0;
 
   setInterval(() => {
@@ -202,163 +202,487 @@ function initTiltCard() {
   });
 }
 
-function initSeaLionWeather() {
-  const card = document.getElementById('tilt-card');
-  const select = document.getElementById('weather-city-select');
-  const ambientLayer = document.getElementById('weather-ambient-layer');
-  const cityLabel = document.getElementById('weather-city-label');
-  const tempEl = document.getElementById('weather-temp');
-  const conditionEl = document.getElementById('weather-condition');
-  const messageEl = document.getElementById('weather-message');
+function initHeroIdentityCard() {
+  const card = document.getElementById('identity-card');
+  const fileLabel = document.getElementById('identity-filename');
+  const statusLabel = document.getElementById('identity-status');
+  const switchButtons = Array.from(document.querySelectorAll('.mode-switch-btn'));
+  const devPanel = document.getElementById('dev-mode-panel');
+  const designPanel = document.getElementById('design-mode-panel');
+  const codeOutput = document.getElementById('dev-code-output');
+  const chipsLayer = document.getElementById('design-chips-layer');
+  const portraitFrame = document.getElementById('design-portrait-frame');
+  const captionEl = document.getElementById('design-identity-caption');
+  const localTimeEl = document.getElementById('design-local-time');
 
-  if (!card || !select || !ambientLayer || !cityLabel || !tempEl || !conditionEl || !messageEl) return;
+  if (!card || !switchButtons.length || !devPanel || !designPanel || !codeOutput || !chipsLayer) {
+    return;
+  }
 
-  const CITIES = {
-    bsas: { label: 'Buenos Aires, AR', lat: -34.6037, lon: -58.3816 },
-    tokyo: { label: 'Tokio, JP', lat: 35.6762, lon: 139.6503 },
-    reykjavik: { label: 'Reykjavik, IS', lat: 64.1466, lon: -21.9426 },
-    nyc: { label: 'Nueva York, US', lat: 40.7128, lon: -74.006 },
-    madrid: { label: 'Madrid, ES', lat: 40.4168, lon: -3.7038 }
+  const fallbackConfig = {
+    fileName: 'marquitos.js',
+    statusLabel: 'ONLINE / RUNNING',
+    designChips: [
+      { id: 'ux-ui', label: 'UX/UI Design', category: 'pro', slot: 'top-left', step: 2 },
+      { id: 'product', label: 'Product Design', category: 'pro', slot: 'top-right', step: 2 },
+      { id: 'frontend', label: 'Front-end Development', category: 'pro', slot: 'mid-left', step: 3 },
+      { id: 'interactive', label: 'Interactive Experiences', category: 'pro', slot: 'mid-right', step: 3 },
+      { id: 'ar', label: 'Realidad Aumentada', category: 'pro', slot: 'bottom-left', step: 3 },
+      { id: 'identity-role', label: 'Diseño Multimedial', category: 'identity', slot: 'top-center', step: 4 },
+      { id: 'location-lp', label: 'La Plata, Argentina · GMT-3', category: 'identity', slot: 'bottom-center', step: 4 },
+      { id: 'learning', label: 'Siempre aprendiendo', category: 'identity', slot: 'bottom-right', step: 4 },
+      { id: 'boca', label: 'Boca Juniors', category: 'personal', slot: 'lower-left', step: 5 },
+      { id: 'mate', label: 'Fundamentalista del Mate', category: 'personal', slot: 'lower-right', step: 5 },
+      { id: 'rock', label: 'Rock Nacional', category: 'personal', slot: 'side-left', step: 5 },
+      { id: 'books-games', label: 'Libros & Videojuegos', category: 'personal', slot: 'side-right', step: 5 }
+    ],
+    codeScript: [
+      { type: 'comment', text: '// Inicializando perfil personal', delayAfter: 260 },
+      { type: 'line', text: 'const marcos = {', delayAfter: 140 },
+      { type: 'line', text: '  name: "Marcos Juárez Agüero",', delayAfter: 120 },
+      { type: 'line', text: '  role: "Diseñador Multimedial",', delayAfter: 120 },
+      { type: 'line', text: '  location: "La Plata, Buenos Aires, Argentina",', delayAfter: 120 },
+      { type: 'line', text: '  coordinates: [-34.9214, -57.9544], // GMT-3', delayAfter: 140 },
+      { type: 'line', text: '};', delayAfter: 420 },
+      { type: 'blank', text: '', delayAfter: 160 },
+      { type: 'comment', text: '// Dependencias personales', delayAfter: 240 },
+      { type: 'line', text: 'import { BocaJuniors } from "./passions";', delayAfter: 130 },
+      { type: 'line', text: 'import { Mate } from "./daily-routine";', delayAfter: 130 },
+      { type: 'line', text: 'import { RockNacional, Wos } from "./favorites";', delayAfter: 420 },
+      { type: 'blank', text: '', delayAfter: 160 },
+      { type: 'comment', text: '// Profesional + creativo', delayAfter: 240 },
+      { type: 'line', text: 'import { UX_UI, ProductDesign } from "./design";', delayAfter: 130 },
+      { type: 'line', text: 'import { FrontEnd, ExperienciasInteractivas } from "./experiments";', delayAfter: 150 },
+      { type: 'blank', text: '', delayAfter: 150 },
+      { type: 'line', text: 'const interests = [', delayAfter: 120 },
+      { type: 'line', text: '  "Arte Electrónico",', delayAfter: 110 },
+      { type: 'line', text: '  "Sci-fi",', delayAfter: 110 },
+      { type: 'line', text: '  "Videojuegos",', delayAfter: 110 },
+      { type: 'line', text: '];', delayAfter: 360 },
+      { type: 'blank', text: '', delayAfter: 140 },
+      { type: 'line', text: 'export default marcos;', delayAfter: 3200 }
+    ]
   };
 
-const WEATHER_STATES = {
-    sunny: {
-      label: 'Soleado · Tiempo bueno',
-      message: 'Prepará el mate para ir a pasear ;)',
-      svg: `
-        <circle cx="212" cy="36" r="16" fill="#38BDF8" opacity="0.92" />
-        <g stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.85">
-          <line x1="212" y1="12" x2="212" y2="16" />
-          <line x1="212" y1="56" x2="212" y2="60" />
-          <line x1="188" y1="36" x2="192" y2="36" />
-          <line x1="232" y1="36" x2="236" y2="36" />
-          <line x1="195" y1="19" x2="198" y2="22" />
-          <line x1="226" y1="50" x2="229" y2="53" />
-          <line x1="229" y1="19" x2="226" y2="22" />
-          <line x1="198" y1="50" x2="195" y2="53" />
-        </g>
-      `
-    },
-    rain: {
-      label: 'Lluvia',
-      message: 'Pensá un outfit que combine con tu paraguas :)',
-      svg: `
-        <g stroke="#F472B6" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
-          <line x1="110" y1="24" x2="104" y2="38" />
-          <line x1="142" y1="18" x2="136" y2="32" />
-          <line x1="174" y1="26" x2="168" y2="40" />
-          <line x1="204" y1="20" x2="198" y2="34" />
-        </g>
-      `
-    },
-    cloudy: {
-      label: 'Inestabilidad · Nublado',
-      message: "Ta helao', llevate un abrigo y guantes",
-      svg: `
-        <path d="M176 42 H218 A11 11 0 0 0 218 20 A14 14 0 0 0 191 17 A10 10 0 0 0 176 42 Z" fill="#A855F7" opacity="0.72" />
-      `
-    },
-    severe: {
-      label: 'Fenómeno · Inestabilidad',
-      message: 'Mejor quedarse en casa, mirando una película, leyendo o jugando videojuegos.',
-      svg: `
-        <path d="M174 38 H222 A11 11 0 0 0 222 16 A14 14 0 0 0 195 13 A10 10 0 0 0 174 38 Z" fill="#9333EA" opacity="0.85" />
-        <polyline points="198,38 191,52 201,52 194,66" fill="none" stroke="#E9D5FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-      `
+  const config = typeof IDENTITY_CARD_CONFIG !== 'undefined' && IDENTITY_CARD_CONFIG
+    ? IDENTITY_CARD_CONFIG
+    : fallbackConfig;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const editorSurface = codeOutput.closest('.code-editor-surface');
+  let activeMode = 'dev';
+  let typeTimer = null;
+  let designTimers = [];
+  let clockTimer = null;
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function tokenizeJsLine(raw) {
+    if (!raw) return [];
+    if (raw.trim().startsWith('//')) {
+      return [{ text: raw, cls: 'tok-comment' }];
     }
-  };
 
-  function mapWmoCodeToState(code) {
-    if (code === 0 || code === 1) return 'sunny';
-    if (code === 2 || code === 3 || code === 45 || code === 48) return 'cloudy';
-    if (code >= 95) return 'severe';
-    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
-    if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return 'severe';
-    return 'cloudy';
+    const pattern = /(\b(?:const|let|import|from|export|default)\b|\b(?:marcos|interests|BocaJuniors|Mate|RockNacional|Wos|UX_UI|ProductDesign|FrontEnd|ExperienciasInteractivas)\b|\b(?:name|role|location|coordinates)(?=\s*:)|"[^"]*"|-?\d+(?:\.\d+)?)/g;
+    const tokens = [];
+    let lastIndex = 0;
+    let match;
+
+    while ((match = pattern.exec(raw)) !== null) {
+      if (match.index > lastIndex) {
+        tokens.push({ text: raw.slice(lastIndex, match.index), cls: '' });
+      }
+
+      const value = match[0];
+      let cls = '';
+
+      if (/^(const|let|import|from|export|default)$/.test(value)) {
+        cls = 'tok-keyword';
+      } else if (/^(marcos|interests|BocaJuniors|Mate|RockNacional|Wos|UX_UI|ProductDesign|FrontEnd|ExperienciasInteractivas)$/.test(value)) {
+        cls = 'tok-variable';
+      } else if (/^(name|role|location|coordinates)$/.test(value)) {
+        cls = 'tok-property';
+      } else if (/^"[^"]*"$/.test(value)) {
+        cls = 'tok-string';
+      } else if (/^-?\d+(?:\.\d+)?$/.test(value)) {
+        cls = 'tok-number';
+      }
+
+      tokens.push({ text: value, cls });
+      lastIndex = pattern.lastIndex;
+    }
+
+    if (lastIndex < raw.length) {
+      tokens.push({ text: raw.slice(lastIndex), cls: '' });
+    }
+
+    return tokens;
   }
 
-  function applyWeatherState(cityKey, tempText, stateKey) {
-    const city = CITIES[cityKey] || CITIES.bsas;
-    const state = WEATHER_STATES[stateKey] || WEATHER_STATES.cloudy;
+  function renderTokensUpTo(tokens, maxChars) {
+    if (!tokens.length) return '';
+    let remaining = maxChars;
+    let html = '';
 
-    card.setAttribute('data-weather', stateKey);
-    cityLabel.textContent = city.label;
-    tempEl.textContent = tempText;
-    conditionEl.textContent = state.label;
-    messageEl.textContent = state.message;
-    ambientLayer.innerHTML = state.svg;
+    for (const tok of tokens) {
+      if (remaining <= 0) break;
+      const sliceText = tok.text.slice(0, remaining);
+      remaining -= sliceText.length;
+      const safeText = escapeHtml(sliceText);
+      html += tok.cls ? `<span class="${tok.cls}">${safeText}</span>` : safeText;
+    }
+
+    return html;
   }
 
-  async function loadCityWeather(cityKey) {
-    const city = CITIES[cityKey] || CITIES.bsas;
-    conditionEl.textContent = 'Actualizando...';
+  function followCursor() {
+    if (!editorSurface) return;
+    const cursorEl = editorSurface.querySelector('.code-cursor');
+    if (!cursorEl) return;
 
+    const surfaceRect = editorSurface.getBoundingClientRect();
+    const cursorRect = cursorEl.getBoundingClientRect();
+    const bottomPadding = 16;
+
+    if (cursorRect.bottom > surfaceRect.bottom - bottomPadding) {
+      editorSurface.scrollTop += cursorRect.bottom - (surfaceRect.bottom - bottomPadding);
+    }
+  }
+
+  function clearDevSequence() {
+    if (typeTimer) {
+      clearTimeout(typeTimer);
+      typeTimer = null;
+    }
+  }
+
+  function clearDesignSequence() {
+    designTimers.forEach(id => clearTimeout(id));
+    designTimers = [];
+  }
+
+  function renderFullDevCode() {
+    codeOutput.innerHTML = config.codeScript
+      .map((entry, idx) => {
+        const tokens = tokenizeJsLine(entry.text);
+        return `
+          <span class="code-line">
+            <span class="code-line-num">${idx + 1}</span>
+            <span class="code-line-content">${renderTokensUpTo(tokens, entry.text.length)}</span>
+          </span>
+        `;
+      })
+      .join('');
+  }
+
+  function startDevSequence() {
+    clearDevSequence();
+
+    if (prefersReducedMotion) {
+      renderFullDevCode();
+      return;
+    }
+
+    const script = config.codeScript;
+    let lineIndex = 0;
+    let charIndex = 0;
+    const completedLines = [];
+
+    function paintLines(currentTokens, currentChars) {
+      const cursorHtml = `<span class="code-cursor" aria-hidden="true"></span>`;
+      const rows = [];
+
+      completedLines.forEach((tokens, i) => {
+        const isLastCompleted = lineIndex >= script.length && i === completedLines.length - 1;
+        rows.push(
+          `<span class="code-line"><span class="code-line-num">${i + 1}</span><span class="code-line-content">${renderTokensUpTo(tokens, Infinity)}${isLastCompleted ? cursorHtml : ''}</span></span>`
+        );
+      });
+
+      if (lineIndex < script.length) {
+        rows.push(
+          `<span class="code-line"><span class="code-line-num">${completedLines.length + 1}</span><span class="code-line-content">${renderTokensUpTo(currentTokens, currentChars)}${cursorHtml}</span></span>`
+        );
+      }
+
+      codeOutput.innerHTML = rows.join('');
+      followCursor();
+    }
+
+    function step() {
+      if (activeMode !== 'dev') return;
+
+      if (lineIndex >= script.length) {
+        const lastDelay = script[script.length - 1]?.delayAfter ?? 3000;
+        typeTimer = setTimeout(() => {
+          if (activeMode !== 'dev') return;
+          lineIndex = 0;
+          charIndex = 0;
+          completedLines.length = 0;
+          codeOutput.innerHTML = '';
+          if (editorSurface) editorSurface.scrollTop = 0;
+          step();
+        }, lastDelay);
+        return;
+      }
+
+      const item = script[lineIndex];
+      const fullLine = item.text;
+      const lineTokens = tokenizeJsLine(fullLine);
+
+      if (item.type === 'comment' || item.type === 'blank') {
+        completedLines.push(lineTokens);
+        lineIndex += 1;
+        charIndex = 0;
+        paintLines([], 0);
+        typeTimer = setTimeout(step, item.delayAfter || 160);
+        return;
+      }
+
+      charIndex += 1;
+      paintLines(lineTokens, charIndex);
+
+      if (charIndex < fullLine.length) {
+        const typingSpeed = fullLine[charIndex - 1] === ' ' ? 14 : 22;
+        typeTimer = setTimeout(step, typingSpeed);
+      } else {
+        completedLines.push(lineTokens);
+        lineIndex += 1;
+        charIndex = 0;
+        typeTimer = setTimeout(step, item.delayAfter || 110);
+      }
+    }
+
+    step();
+  }
+
+  function buildDesignChips() {
+    chipsLayer.innerHTML = config.designChips
+      .map(chip => `
+        <span
+          class="design-chip design-chip--${chip.category} chip-slot-${chip.slot}"
+          data-chip-step="${chip.step}"
+        >${escapeHtml(chip.label)}</span>
+      `)
+      .join('');
+  }
+
+  function updateLocalTime() {
+    if (!localTimeEl) return;
     try {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,weather_code&timezone=auto`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('Error de red');
-      const data = await res.json();
-      const temp = Math.round(data.current?.temperature_2m);
-      const code = data.current?.weather_code;
-      const stateKey = mapWmoCodeToState(code);
-
-      applyWeatherState(cityKey, `${temp}°C`, stateKey);
+      const now = new Date();
+      localTimeEl.textContent = now.toLocaleTimeString('es-AR', {
+        timeZone: 'America/Argentina/Buenos_Aires',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }) + ' (GMT-3)';
     } catch {
-      // Fallback elegante si no hay conexión o se bloquea la API
-      const fallbackByCity = {
-        bsas: { temp: '24°C', state: 'sunny' },
-        tokyo: { temp: '14°C', state: 'cloudy' },
-        reykjavik: { temp: '3°C', state: 'rain' },
-        nyc: { temp: '6°C', state: 'cloudy' },
-        madrid: { temp: '12°C', state: 'sunny' }
-      };
-      const fb = fallbackByCity[cityKey] || fallbackByCity.bsas;
-      applyWeatherState(cityKey, fb.temp, fb.state);
+      localTimeEl.textContent = 'GMT-3';
     }
   }
 
-  select.addEventListener('change', () => {
-    loadCityWeather(select.value);
+  function startDesignSequence() {
+    clearDesignSequence();
+    buildDesignChips();
+    updateLocalTime();
+
+    if (clockTimer) clearInterval(clockTimer);
+    clockTimer = setInterval(updateLocalTime, 1000);
+
+    portraitFrame?.classList.remove('is-revealed');
+    captionEl?.classList.remove('is-revealed');
+
+    const chips = Array.from(chipsLayer.querySelectorAll('.design-chip'));
+
+    if (prefersReducedMotion) {
+      portraitFrame?.classList.add('is-revealed');
+      captionEl?.classList.add('is-revealed');
+      chips.forEach(c => c.classList.add('is-revealed'));
+      return;
+    }
+
+    designTimers.push(setTimeout(() => {
+      portraitFrame?.classList.add('is-revealed');
+    }, 80));
+
+    const stepDelays = {
+      2: 420,
+      3: 720,
+      4: 1020,
+      5: 1320
+    };
+
+    designTimers.push(setTimeout(() => {
+      captionEl?.classList.add('is-revealed');
+    }, 320));
+
+    Object.entries(stepDelays).forEach(([stepNum, delay]) => {
+      designTimers.push(setTimeout(() => {
+        chips
+          .filter(el => Number(el.dataset.chipStep) === Number(stepNum))
+          .forEach(el => el.classList.add('is-revealed'));
+      }, delay));
+    });
+  }
+
+  function setMode(nextMode) {
+    if (nextMode !== 'dev' && nextMode !== 'design') return;
+    activeMode = nextMode;
+    card.setAttribute('data-mode', nextMode);
+
+    switchButtons.forEach(btn => {
+      const isSelected = btn.dataset.mode === nextMode;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    if (nextMode === 'dev') {
+      clearDesignSequence();
+      if (fileLabel) fileLabel.textContent = config.fileName;
+      if (statusLabel) {
+        statusLabel.innerHTML = `<span class="identity-status-dot" aria-hidden="true"></span>${config.statusLabel}`;
+      }
+
+      designPanel.classList.remove('is-visible');
+      setTimeout(() => {
+        if (activeMode !== 'dev') return;
+        designPanel.hidden = true;
+        devPanel.hidden = false;
+        requestAnimationFrame(() => {
+          devPanel.classList.add('is-visible');
+          startDevSequence();
+        });
+      }, 140);
+    } else {
+      clearDevSequence();
+      if (fileLabel) fileLabel.textContent = 'Marquitos';
+      if (statusLabel) {
+        statusLabel.innerHTML = `<span class="identity-status-dot" aria-hidden="true"></span>DESIGN MODE`;
+      }
+
+      devPanel.classList.remove('is-visible');
+      setTimeout(() => {
+        if (activeMode !== 'design') return;
+        devPanel.hidden = true;
+        designPanel.hidden = false;
+        requestAnimationFrame(() => {
+          designPanel.classList.add('is-visible');
+          startDesignSequence();
+        });
+      }, 140);
+    }
+  }
+
+  switchButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      setMode(btn.dataset.mode);
+    });
   });
 
-  loadCityWeather(select.value);
+  const switchGroup = card.querySelector('.mode-switch');
+  switchGroup?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const targetMode = e.key === 'ArrowLeft' ? 'dev' : 'design';
+      setMode(targetMode);
+      const targetBtn = switchButtons.find(b => b.dataset.mode === targetMode);
+      targetBtn?.focus();
+    }
+  });
+
+  const heroVisual = card.closest('.hero-visual');
+  if (heroVisual) heroVisual.classList.add('is-visible');
+
+  devPanel.hidden = false;
+  designPanel.hidden = true;
+  devPanel.classList.add('is-visible');
+  startDevSequence();
 }
 
 /* 5. RENDERIZADO Y FILTRADO DE PROYECTOS */
-function renderProjects(filter) {
+function renderProjects(filter = 'all') {
   const grid = document.getElementById('projects-grid');
   if (!grid) return;
 
-  const filtered = filter === 'all'
+  const list = filter === 'all'
     ? PROJECTS
-    : PROJECTS.filter(p => p.tags.includes(filter));
+    : PROJECTS.filter(project => {
+        if (Array.isArray(project.tags)) {
+          return project.tags.includes(filter);
+        }
+        if (Array.isArray(project.category)) {
+          return project.category.includes(filter);
+        }
+        return project.category === filter;
+      });
 
-  grid.innerHTML = filtered.map(project => {
-    const actions = [
-      project.caseStudyUrl
-        ? `<a href="${project.caseStudyUrl}" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver caso de estudio ↗</a>`
-        : '',
-      project.projectUrl
-        ? `<a href="${project.projectUrl}" target="_blank" rel="noopener noreferrer" class="link-arrow">Explorar proyecto ↗</a>`
-        : ''
-    ].filter(Boolean).join('');
+  if (!list.length) {
+    grid.innerHTML = `<p class="empty-state">No hay proyectos en esta categoría por el momento.</p>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(project => {
+    const badgeHtml = project.category
+      ? `<span class="project-category-badge">${project.category}</span>`
+      : '';
+
+    const mediaHtml = project.image
+      ? `
+        <div class="project-thumb">
+          <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" />
+          ${badgeHtml}
+        </div>
+      `
+      : '';
+
+    const descriptionText = project.summary ?? project.description ?? '';
+    const roleHtml = project.role
+      ? `<p class="project-role"><strong>Rol:</strong> ${project.role}</p>`
+      : '';
+
+    const toolList = Array.isArray(project.tools)
+      ? project.tools
+      : Array.isArray(project.tech)
+        ? project.tech
+        : [];
+
+    const tagsHtml = toolList.length
+      ? `
+        <div class="project-tools">
+          ${toolList.map(tool => `<span class="tool-tag">${tool}</span>`).join('')}
+        </div>
+      `
+      : '';
+      
+    const caseStudyLink = project.caseStudyUrl
+      ? `<a href="${project.caseStudyUrl}" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver Proyecto ↗</a>`
+      : '';
+
+    const demoHref = project.projectUrl || project.demoUrl;
+    const demoLink = demoHref
+      ? `<a href="${demoHref}" target="_blank" rel="noopener noreferrer" class="link-arrow">Explorar ↗</a>`
+      : '';
+
+    const linksHtml = (demoLink || caseStudyLink)
+      ? `<div class="project-actions">${caseStudyLink}${demoLink}</div>`
+      : '';
 
     return `
       <article class="project-card">
-        <div class="project-thumb">
-          <img src="${project.image}" alt="Vista previa de ${project.title}" loading="lazy" decoding="async" />
-          <span class="project-category-badge">${project.category}</span>
-        </div>
+        ${mediaHtml}
         <div class="project-body">
           <h3 class="project-title">${project.title}</h3>
-          <p class="project-desc">${project.summary}</p>
-          <p class="project-role"><strong>Rol:</strong> ${project.role}</p>
-          <div class="project-tools">
-            ${project.tools.map(t => `<span class="tool-tag">${t}</span>`).join('')}
-          </div>
-          <div class="project-actions">
-            ${actions}
-          </div>
+          <p class="project-desc">${descriptionText}</p>
+          ${roleHtml}
+          ${tagsHtml}
+          ${linksHtml}
         </div>
       </article>
     `;
@@ -366,16 +690,20 @@ function renderProjects(filter) {
 }
 
 function initProjectFilters() {
-  const buttons = document.querySelectorAll('.filter-btn');
-  buttons.forEach(btn => {
+  const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+  if (!filterButtons.length) return;
+
+  filterButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      buttons.forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
+      const selectedFilter = btn.dataset.filter || 'all';
+
+      filterButtons.forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', String(isActive));
       });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      renderProjects(btn.dataset.filter);
+
+      renderProjects(selectedFilter);
     });
   });
 }
@@ -414,7 +742,7 @@ function renderImmersive() {
           <h3>${item.title}</h3>
           <p>${item.description}</p>
         </div>
-        <div class="project-tools" style="margin-bottom: 0;">
+<div class="project-tools" style="margin-bottom: 0;">
           ${item.tech.map(t => `<span class="tool-tag">${t}</span>`).join('')}
         </div>
       </article>
