@@ -17,7 +17,7 @@ export const PROJECTS = [
         category: 'UX/UI',
         tags: ['UX/UI', 'Web'],
         image: './src/project-card-7.webp',
-        summary: 'Diseño de un sitio web institucional para la Fundación Alas Raíces, visibilizando el impacto territorial de sus proyectos en comunidades originarias, con una conversión ágil de donaciones o alianzas.',
+        summary: 'Diseño de un sitio web institucional para la Fundación Alas Raíces, visibilizando el impacto territorial de sus proyectos en comunidades originarias y facilitando la generación de donaciones y nuevas alianzas.',
         role: 'Diseñador UX/UI',
         tools: ['Figma', 'Adobe Creative Suite'],
         caseStudyUrl: 'https://www.behance.net/gallery/254194707/Alas-Raices-Landing-Page-UXUI',
@@ -51,7 +51,7 @@ export const PROJECTS = [
         category: 'UX/UI',
         tags: ['UX/UI', 'Web'],
         image: './src/project-card-8.webp',
-        summary: 'Diseño de un ecommerce para el emprendimiento de indumentaria Analía Valdez, desarrollando un catálogo para mostrar sus productos e incorporar un flujo de compra por medio de WhatsApp.',
+        summary: 'Diseño de un ecommerce para el emprendimiento de indumentaria Analía Valdez, desarrollando un catálogo digital que facilita la exploración de productos y un flujo de compra ágil a través de WhatsApp.',
         role: 'Diseñador UX/UI',
         tools: ['Figma', 'Adobe Creative Suite'],
         caseStudyUrl: 'https://www.behance.net/gallery/254209735/e-commerce-Analia-Valdez-UXUI',
@@ -62,7 +62,7 @@ export const PROJECTS = [
         category: 'Gráfico',
         tags: ['Gráfico'],
         image: './src/project-card-9.webp',
-        summary: 'Diseño Visual y Social Media para el Museo Molina Campos, ampliando el acercamiento a la exposición y contemplando la experiencia presencial y digital, generando nuevas oportunidades de interacción con el público.',
+        summary: 'Diseño visual y comunicación para el Museo Molina Campos, ampliando la experiencia de la exposición a través de propuestas gráficas y digitales que favorecen el acercamiento y la interacción con el público.',
         role: 'Diseñador Gráfico',
         tools: ['Adobe Creative Suite'],
         caseStudyUrl: 'https://www.behance.net/gallery/259969593/Museo-Molina-Campos-Diseno-Visual-Social-Media',
@@ -114,7 +114,15 @@ export const IMMERSIVE_WORKS = [
         image: './src/exp-card-desmesura.webp'
     },
     {
-        type: 'Realidad aumentada',
+        type: 'Realidad Aumentada',
+        title: 'El Viaje de la Venus',
+        description: 'Experiencia desarrollada para el Área de Museo (FDA-UNLP) que propone un recorrido interactivo por la historia del calco en terracota de la Venus de Capua, desde su producción en el atelier Manifattura Di Signa, en Italia, hasta la reconstrucción de su antebrazo derecho.',
+        tech: ['MindAR', 'Three.js', 'Blender'],
+        youtubeId: '64eakFlzRp4',
+        image: ''
+    },
+    {
+        type: 'Realidad Aumentada',
         title: 'DARvid: Calcos en Realidad Aumentada',
         description: 'Experiencia desarrollada para el Área de Museo (FDA-UNLP) que permite explorar piezas escultóricas de la colección mediante modelos 3D. A través de tecnologías de realidad aumentada, las esculturas pueden visualizarse e integrarse al entorno físico, ofreciendo nuevas formas de observar y descubrir el patrimonio.',
         tech: ['MindAR', 'ARCore', 'WebXR', 'Apple AR Quick Look', 'Three.js', 'Blender'],
